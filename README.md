@@ -4,12 +4,12 @@ A Python application that detects Morse code transmitted through an audio file a
 
 Installation
 bash
-pip install -r requirements.txt
+pip install -r requirement.txt
 
 Usage
 1. Display Morse notation
 bash
-python main.py audio.wav --format morse
+python -m src.main audio.wav --format morse
 
 
 Example output:
@@ -19,7 +19,7 @@ text
 
 2. Display decoded text
 bash
-python main.py audio.wav --format text
+python -m src.main audio.wav --format text
 
 
 Example output:
@@ -29,14 +29,27 @@ HELLO WORLD
 
 3. Display both
 bash
-python main.py audio.wav --format both
+python -m src.main audio.wav --format both
 
 4. Specify tone frequency
 
 Default frequency is 700 Hz.
 
 bash
-python main.py audio.wav --format both --frequency 600
+python -m src.main audio.wav --format both --frequency 600
+
+5. AI coherence check (Claude API)
+
+Set `ANTHROPIC_API_KEY` in your environment (never commit it), then:
+
+bash
+python -m src.main audio.wav --format both --check
+
+Claude reviews the decoded text and reports suspicious passages. It never changes the decoded output; if the key is missing or the API fails, a warning is printed and the normal result is kept.
+
+Claude Code setup
+
+`CLAUDE.md`, `.claude/` (skill, subagent, rules, hooks) and `scripts/protect_morse_mapping.py` configure Claude Code for this repo. See DESIGN.md, DEMO.md and REFLECTION.md. Run tests with `python -m pytest -q`.
 
 Supported audio formats
 WAV

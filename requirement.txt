@@ -1,3 +1,5 @@
 numpy>=1.26
 scipy>=1.11
 librosa>=0.10.2
+anthropic>=0.40
+pytest>=8.0

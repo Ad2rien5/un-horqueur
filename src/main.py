@@ -1,9 +1,10 @@
 import argparse
 
-from config import MorseConfig
-from audio_loader import load_audio
-from signal_detector import detect_morse_signal
-from morse_decoder import decode_segments, morse_to_text
+from src.config import MorseConfig
+from src.audio_loader import load_audio
+from src.signal_detector import detect_morse_signal
+from src.morse_decoder import decode_segments, morse_to_text
+from src.ai_checker import analyze_morse, AICheckError
 
 
 def main():
@@ -29,6 +30,12 @@ def main():
         type=int,
         default=700,
         help="Expected Morse tone frequency in Hz"
+    )
+
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Ask Claude to check the decoded text (needs ANTHROPIC_API_KEY)"
     )
 
     args = parser.parse_args()
@@ -74,6 +81,13 @@ def main():
             print(text)
 
         print("\n============================")
+
+        if args.check:
+            print("\n[INFO] Asking Claude to check the result...\n")
+            try:
+                print(analyze_morse(morse, text))
+            except AICheckError as error:
+                print(f"[WARNING] AI check skipped: {error}")
 
     except Exception as error:
 
